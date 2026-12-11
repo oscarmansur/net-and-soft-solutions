@@ -104,6 +104,28 @@ Los certificados se guardarán en `/etc/letsencrypt/live/cotiza.netandsoft.com.v
 
 ## 6. Procedimiento de Actualización
 
+### Política de imágenes base
+
+La plataforma usa imágenes Debian/glibc, no Alpine/musl:
+
+- aplicación: `node:24-bookworm-slim`
+- PostgreSQL: `postgres:16-bookworm`
+- Redis: `redis:7.4-bookworm`
+- Nginx standalone opcional: `nginx:stable-trixie`
+
+PostgreSQL usa el volumen `postgres_data_debian`. No reutilizar volúmenes inicializados por imágenes Alpine; migrar datos mediante `pg_dump`/`pg_restore` y conservar el volumen anterior hasta validar producción. Redis mantiene su volumen porque su formato AOF/RDB es portable entre variantes Debian/Alpine, pero debe respaldarse antes de cada migración.
+
+Las actualizaciones de imágenes se hacen de forma controlada:
+
+```bash
+docker compose pull postgres redis nginx
+docker compose build app
+docker compose up -d
+docker compose exec app npx prisma migrate deploy
+```
+
+Antes de un cambio que recree PostgreSQL o Redis, pausar temporalmente `git-watchdog.timer`, hacer backup fresco y validar el rollback. El watchdog reconstruye la app automáticamente, pero no ejecuta migraciones de volúmenes ni restauración de datos.
+
 ### A. Rutina Watchdog del Servidor
 Al estar incorporado el repositorio en la rutina del watchdog `/usr/local/bin/git-watchdog.sh`, el servidor sincroniza automáticamente las actualizaciones del upstream de GitHub mediante `git fetch` y `git reset --hard @{u}`.
 
