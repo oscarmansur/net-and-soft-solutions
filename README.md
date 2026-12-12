@@ -308,3 +308,6 @@ Para soporte técnico o consultas:
 ---
 
 **Desarrollado con ❤️ para Net And Soft Solutions**
+
+
+> **Memoria operativa:** la arquitectura y el estado de despliegue de este servicio se documentan en `/home/projects/ARCHITECTURE.md` del VPS de produccion. Ese documento es **automantenible**: cualquier cambio de infraestructura (puertos, imagenes, bases de datos, timers, dominios) debe actualizarlo en la misma operacion, sin excepcion. Indice maestro de memorias: `/home/projects/MEMORY-MAP.md`.
