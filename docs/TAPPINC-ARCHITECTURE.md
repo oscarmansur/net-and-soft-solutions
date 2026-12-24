@@ -210,7 +210,7 @@ Fetch por HTTPS con token de instalación de GitHub App refrescado cada 10-40 mi
 | Item | Estado |
 |---|---|
 | Login OIDC end-to-end post-Coolify | envs verificados por hash y presencia; falta validación de usuario real en `/login` |
-| Cert zombie `itsopport.duckdns.org` en `.72` | EXPIRADO y sin referencias nginx (el dominio apunta a otro servidor); certbot.service falla por él cada ciclo — candidato a `certbot delete` con confirmación del usuario |
+| ~~Cert zombie `itsopport.duckdns.org`~~ RESUELTO 24-dic | cert eliminado con aprobación del usuario (nombre duckdns vestigial, reemplazado por `support.tappinc.com`); pipeline certbot verificado y `support.tappinc.com` regenerado (89 días). Único residuo: entrada DNS en panel DuckDNS apuntando a VPS1 — requiere acceso a la cuenta DuckDNS, fuera de alcance servidor |
 | Rollback congelado de Argos en VPS2 | ya no útil post-Coolify; limpieza pendiente de autorización |
 | Apps cliente de telemetría sin cablear | infraestructura lista; decisión de producto pendiente |
 | Rotación passwords PostgreSQL locales telemetry/auth en `.72` | pendiente de hardening post-migración (DSNs expuestos accidentalmente en sesión previa) |
